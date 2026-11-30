@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <template>
+      <style>
+        #root { position: absolute; inset: 0; background: #14110f; overflow: hidden; }
+        .hdr { position: absolute; left: 160px; top: 80px; }
+        .step { font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 30px; letter-spacing: 0.16em; color: #e07a4f; opacity: 0; }
+        .ttl { margin-top: 12px; font-family: "Archivo Black", sans-serif; font-size: 74px; letter-spacing: -0.03em; color: #f4efe6; opacity: 0; }
+        .col { position: absolute; top: 300px; width: 760px; height: 560px; padding: 36px 40px; border-radius: 28px; background: #1d1916; border: 2px solid #2e2823; opacity: 0; }
+        #s2-a { left: 160px; }
+        #s2-b { left: 1000px; border-color: #e07a4f; }
+        .lab { font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 40px; color: #f4efe6; }
+        .lab small { display: block; margin-top: 6px; font-weight: 600; font-size: 28px; color: #a89f92; }
+        .rows { margin-top: 28px; height: 300px; }
+        .row { font-family: "JetBrains Mono", monospace; font-size: 28px; line-height: 1.65; color: #cfc6b8; opacity: 0; }
+        .row i { font-style: normal; color: #e07a4f; }
+        .code { margin-top: 28px; padding: 22px 26px; border-radius: 16px; background: #120f0d; font-family: "JetBrains Mono", monospace; font-size: 28px; line-height: 1.6; color: #9fd3a8; opacity: 0; }
+        .res { margin-top: 26px; font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 40px; color: #7ccf8a; opacity: 0; }
+        .mem { position: absolute; left: 40px; right: 40px; bottom: 40px; }
+        .mem span { font-family: "JetBrains Mono", monospace; font-size: 28px; letter-spacing: 0.12em; color: #a89f92; }
+        .bar { margin-top: 12px; height: 26px; border-radius: 13px; background: #2e2823; overflow: hidden; }
+        .fill { height: 100%; width: 100%; border-radius: 13px; transform-origin: left center; transform: scaleX(0); }
+        #s2-fa { background: #e0574f; }
+        #s2-fb { background: #7ccf8a; }
+        #s2-note { position: absolute; left: 160px; top: 900px; font-family: "Montserrat", sans-serif; font-weight: 600; font-size: 30px; color: #a89f92; opacity: 0; }
+      </style>
+      <div id="root" data-composition-id="s2-concept" data-start="0" data-duration="8" data-width="1920" data-height="1080">
+        <div class="hdr">
+          <div class="step" id="s2-step">LE PRINCIPE</div>
+          <div class="ttl" id="s2-ttl">Une action à la fois… ou un programme.</div>
+        </div>
+        <div class="col" id="s2-a">
+          <div class="lab">Sans Code Mode<small>Chaque résultat passe dans sa mémoire</small></div>
+          <div class="rows">
+            <div class="row" id="s2-r1"><i>›</i> Lire facture_01.pdf</div>
+            <div class="row" id="s2-r2"><i>›</i> Lire facture_02.pdf</div>
+            <div class="row" id="s2-r3"><i>›</i> Lire facture_03.pdf</div>
+            <div class="row" id="s2-r4"><i>›</i> … ×50</div>
+          </div>
+          <div class="mem"><span>MÉMOIRE DE CLAUDE</span><div class="bar"><div class="fill" id="s2-fa"></div></div></div>
+        </div>
+        <div class="col" id="s2-b">
+          <div class="lab">Avec Code Mode<small>Un petit programme fait le travail</small></div>
+          <div class="code" id="s2-code">for (const f of factures) {<br />&nbsp;&nbsp;ajouterAuTableau(f);<br />}</div>
+          <div class="res" id="s2-res">✓ « 50 factures traitées »</div>
+          <div class="mem"><span>MÉMOIRE DE CLAUDE</span><div class="bar"><div class="fill" id="s2-fb"></div></div></div>
+        </div>
+        <div id="s2-note">Illustration : le gain réel dépend de votre tâche.</div>
+      </div>
+      <script>
+        (() => {
+          const tl = gsap.timeline({ paused: true });
+          tl.fromTo("#s2-step", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.35, ease: "expo.out" }, 0.1);
+          tl.fromTo("#s2-ttl", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, 0.25);
+          tl.fromTo("#s2-a", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.7);
+          ["#s2-r1", "#s2-r2", "#s2-r3", "#s2-r4"].forEach((s, i) => {
+            tl.fromTo(s, { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.25, ease: "power2.out" }, 1.2 + i * 0.45);
+          });
+          tl.to("#s2-fa", { scaleX: 0.88, duration: 2.2, ease: "power1.inOut" }, 1.2);
+          tl.fromTo("#s2-b", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 3.6);
+          tl.fromTo("#s2-code", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 4.1);
+          tl.fromTo("#s2-res", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 4.9);
+          tl.to("#s2-fb", { scaleX: 0.16, duration: 0.8, ease: "power2.out" }, 4.9);
+          tl.fromTo("#s2-note", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "none" }, 5.6);
+          window.__timelines["s2-concept"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

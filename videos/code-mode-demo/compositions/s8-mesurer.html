@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <template>
+      <style>
+        #root { position: absolute; inset: 0; background: #14110f; overflow: hidden; }
+        .hdr { position: absolute; left: 160px; top: 80px; }
+        .step { font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 30px; letter-spacing: 0.16em; color: #e07a4f; opacity: 0; }
+        .ttl { margin-top: 12px; font-family: "Archivo Black", sans-serif; font-size: 84px; letter-spacing: -0.03em; color: #f4efe6; opacity: 0; }
+        .sub { margin-top: 10px; font-family: "Montserrat", sans-serif; font-weight: 600; font-size: 38px; color: #cfc6b8; opacity: 0; }
+        .card { position: absolute; top: 400px; width: 740px; height: 300px; padding: 34px 40px; border-radius: 24px; background: #1d1916; border: 2px solid #2e2823; opacity: 0; }
+        #s8-a { left: 160px; }
+        #s8-b { left: 1020px; border-color: #e07a4f; }
+        .lab { font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 40px; color: #f4efe6; }
+        .cmds { margin-top: 30px; display: flex; gap: 18px; }
+        .cmd { padding: 12px 24px; border-radius: 12px; background: #0c0a09; font-family: "JetBrains Mono", monospace; font-size: 34px; color: #e07a4f; }
+        .hint { margin-top: 26px; font-family: "Montserrat", sans-serif; font-weight: 600; font-size: 28px; color: #a89f92; }
+        #s8-vs { position: absolute; left: 920px; top: 520px; width: 80px; text-align: center; font-family: "Archivo Black", sans-serif; font-size: 44px; color: #a89f92; opacity: 0; }
+        #s8-crit { position: absolute; left: 160px; top: 780px; display: flex; gap: 26px; }
+        .cr { padding: 16px 30px; border-radius: 999px; border: 3px solid #7ccf8a; font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 34px; color: #f4efe6; opacity: 0; }
+        .cr b { color: #7ccf8a; }
+      </style>
+      <div id="root" data-composition-id="s8-mesurer" data-start="0" data-duration="6" data-width="1920" data-height="1080">
+        <div class="hdr">
+          <div class="step" id="s8-step">ÇA VAUT LE COUP ?</div>
+          <div class="ttl" id="s8-ttl">Testez avec et sans</div>
+          <div class="sub" id="s8-sub">La même tâche deux fois, puis comparez.</div>
+        </div>
+        <div class="card" id="s8-a"><div class="lab">1 · Sans Code Mode</div><div class="cmds"><span class="cmd">/context</span><span class="cmd">/usage</span></div><div class="hint">Notez les chiffres à la fin.</div></div>
+        <div id="s8-vs">vs</div>
+        <div class="card" id="s8-b"><div class="lab">2 · Avec Code Mode</div><div class="cmds"><span class="cmd">/context</span><span class="cmd">/usage</span></div><div class="hint">Même tâche, même modèle.</div></div>
+        <div id="s8-crit"><div class="cr" id="s8-k1"><b>✓</b> Consommation</div><div class="cr" id="s8-k2"><b>✓</b> Temps</div><div class="cr" id="s8-k3"><b>✓</b> Qualité de la réponse</div></div>
+      </div>
+      <script>
+        (() => {
+          const tl = gsap.timeline({ paused: true });
+          tl.fromTo("#s8-step", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.35, ease: "expo.out" }, 0.1);
+          tl.fromTo("#s8-ttl", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, 0.25);
+          tl.fromTo("#s8-sub", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 0.6);
+          tl.fromTo("#s8-a", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.9);
+          tl.fromTo("#s8-vs", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "none" }, 1.5);
+          tl.fromTo("#s8-b", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 1.7);
+          ["#s8-k1", "#s8-k2", "#s8-k3"].forEach((s, i) => {
+            tl.fromTo(s, { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, 2.6 + i * 0.4);
+          });
+          window.__timelines["s8-mesurer"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>
