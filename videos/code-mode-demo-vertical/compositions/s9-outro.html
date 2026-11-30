@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <template>
+      <style>
+        #root { position: absolute; inset: 0; background: #14110f; overflow: hidden; }
+        .dots { position: absolute; inset: -80px; background-image: radial-gradient(rgba(224, 122, 79, 0.13) 3px, transparent 3.5px); background-size: 64px 64px; }
+        #s9-l { position: absolute; left: 80px; right: 80px; top: 200px; }
+        #s9-kick { font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 32px; letter-spacing: 0.16em; color: #e07a4f; opacity: 0; }
+        #s9-ttl { margin-top: 14px; font-family: "Archivo Black", sans-serif; font-size: 96px; line-height: 1; letter-spacing: -0.03em; color: #f4efe6; opacity: 0; }
+        #s9-sub { margin-top: 24px; font-family: "Montserrat", sans-serif; font-weight: 600; font-size: 40px; line-height: 1.35; color: #cfc6b8; opacity: 0; }
+        #s9-sub code { font-family: "JetBrains Mono", monospace; color: #e07a4f; }
+        #s9-json { position: absolute; left: 60px; right: 60px; top: 680px; padding: 32px 34px; border-radius: 22px; background: #0c0a09; border: 3px solid #e07a4f; font-family: "JetBrains Mono", monospace; font-size: 28px; line-height: 1.7; color: #e9e2d6; white-space: pre; opacity: 0; }
+        #s9-json .k { color: #8fb8de; }
+        #s9-json .v { color: #9fd3a8; }
+        #s9-json .f { display: block; margin-bottom: 10px; font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 28px; color: #a89f92; }
+        #s9-off { position: absolute; left: 80px; right: 80px; top: 1060px; font-family: "Montserrat", sans-serif; font-weight: 600; font-size: 36px; color: #cfc6b8; opacity: 0; }
+        #s9-off code { font-family: "JetBrains Mono", monospace; color: #e07a4f; }
+        #s9-end { position: absolute; left: 80px; right: 80px; top: 1260px; font-family: "Archivo Black", sans-serif; font-size: 96px; line-height: 1; letter-spacing: -0.02em; color: #e07a4f; opacity: 0; }
+        #s9-warn { position: absolute; left: 80px; right: 80px; top: 1500px; font-family: "Montserrat", sans-serif; font-weight: 600; font-size: 32px; line-height: 1.4; color: #a89f92; opacity: 0; }
+      </style>
+      <div id="root" data-composition-id="s9-outro" data-layout-allow-safe-zone data-start="0" data-duration="6" data-width="1080" data-height="1920">
+        <div id="s9-dots" class="dots" data-layout-allow-overflow></div>
+        <div id="s9-l">
+          <div id="s9-kick">BONUS</div>
+          <div id="s9-ttl">Le garder allumé</div>
+          <div id="s9-sub">Ajoutez ce bloc dans <code>settings.json</code>, sans effacer le reste. Ensuite, tapez juste <code>claude</code>.</div>
+        </div>
+        <div id="s9-json"><span class="f">C:\Users\vous\.claude\settings.json</span>{
+  <span class="k">"env"</span>: {
+    <span class="k">"CLAUDE_CODE_EXPERIMENTAL_CODE_MODE"</span>: <span class="v">"1"</span>
+  }
+}</div>
+        <div id="s9-off">Pour l'éteindre : remplacez <code>"1"</code> par <code>"0"</code>.</div>
+        <div id="s9-end">À vous de jouer.</div>
+        <div id="s9-warn">Fonction expérimentale : elle peut changer à chaque mise à jour.</div>
+      </div>
+      <script>
+        (() => {
+          const tl = gsap.timeline({ paused: true });
+          tl.fromTo("#s9-dots", { x: 0, y: 0 }, { x: 64, y: -64, duration: 6, ease: "none" }, 0);
+          tl.fromTo("#s9-kick", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.35, ease: "expo.out" }, 0.1);
+          tl.fromTo("#s9-ttl", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, 0.25);
+          tl.fromTo("#s9-sub", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 0.6);
+          tl.fromTo("#s9-json", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.9);
+          tl.fromTo("#s9-off", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "none" }, 1.8);
+          tl.fromTo("#s9-end", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 2.4);
+          tl.fromTo("#s9-warn", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "none" }, 2.9);
+          window.__timelines["s9-outro"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>
