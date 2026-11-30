@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <template>
+      <style>
+        #root { position: absolute; inset: 0; background: #14110f; overflow: hidden; }
+        .dots { position: absolute; inset: -80px; background-image: radial-gradient(rgba(224, 122, 79, 0.13) 3px, transparent 3.5px); background-size: 64px 64px; }
+        #s1-box { position: absolute; left: 80px; right: 80px; top: 330px; }
+        #s1-kick { font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 34px; letter-spacing: 0.16em; color: #e07a4f; }
+        #s1-ttl { margin-top: 26px; font-family: "Archivo Black", sans-serif; font-size: 180px; line-height: 0.92; letter-spacing: -0.04em; color: #f4efe6; }
+        #s1-ttl .o { color: #e07a4f; }
+        #s1-sub { margin-top: 40px; font-family: "Montserrat", sans-serif; font-weight: 600; font-size: 48px; line-height: 1.25; color: #cfc6b8; opacity: 0; }
+        #s1-pill { display: inline-block; margin-top: 44px; padding: 18px 32px; border: 3px solid #e07a4f; border-radius: 999px; font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 32px; color: #f4efe6; opacity: 0; }
+        #s1-pill b { color: #e07a4f; }
+      </style>
+      <div id="root" data-composition-id="s1-intro" data-layout-allow-safe-zone data-start="0" data-duration="6" data-width="1080" data-height="1920">
+        <div id="s1-dots" class="dots" data-layout-allow-overflow></div>
+        <div id="s1-box">
+          <div id="s1-kick">CLAUDE CODE · TUTORIEL</div>
+          <div id="s1-ttl">Code<br /><span class="o">Mode</span></div>
+          <div id="s1-sub">L'activer et s'en servir, pas à pas, sous Windows.</div>
+          <div id="s1-pill"><b>●</b> Expérimental · éteint par défaut</div>
+        </div>
+      </div>
+      <script>
+        (() => {
+          const tl = gsap.timeline({ paused: true });
+          tl.fromTo("#s1-dots", { x: 0, y: 0 }, { x: 64, y: -64, duration: 6, ease: "none" }, 0);
+          tl.fromTo("#s1-ttl", { scale: 1 }, { scale: 1.03, duration: 6, ease: "none", transformOrigin: "left center" }, 0);
+          tl.fromTo("#s1-sub", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 0.4);
+          tl.fromTo("#s1-pill", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 0.9);
+          window.__timelines["s1-intro"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

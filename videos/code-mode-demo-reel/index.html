@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #14110f; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #14110f; }
+    </style>
+  </head>
+  <body>
+    <!-- Démo : activer et utiliser le Code Mode de Claude Code (tutoriel vertical 9:16 pour téléphone, sans voix off). -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="70.5" data-width="1080" data-height="1920">
+      <div id="s1-intro" data-composition-id="s1-intro" data-composition-src="compositions/s1-intro.html" data-start="0" data-duration="6" data-track-index="0" data-width="1080" data-height="1920"></div>
+      <div id="s2-concept" data-composition-id="s2-concept" data-composition-src="compositions/s2-concept.html" data-start="6" data-duration="8" data-track-index="1" data-width="1080" data-height="1920"></div>
+      <div id="s3-update" data-composition-id="s3-update" data-composition-src="compositions/s3-update.html" data-start="14" data-duration="8" data-track-index="2" data-width="1080" data-height="1920"></div>
+      <div id="s4-dossier" data-composition-id="s4-dossier" data-composition-src="compositions/s4-dossier.html" data-start="22" data-duration="8" data-track-index="3" data-width="1080" data-height="1920"></div>
+      <div id="s5-activer" data-composition-id="s5-activer" data-composition-src="compositions/s5-activer.html" data-start="30" data-duration="9" data-track-index="4" data-width="1080" data-height="1920"></div>
+      <div id="s6-on" data-composition-id="s6-on" data-composition-src="compositions/s6-on.html" data-start="39" data-duration="7.5" data-track-index="5" data-width="1080" data-height="1920"></div>
+      <div id="s7-utiliser" data-composition-id="s7-utiliser" data-composition-src="compositions/s7-utiliser.html" data-start="46.5" data-duration="12" data-track-index="6" data-width="1080" data-height="1920"></div>
+      <div id="s8-mesurer" data-composition-id="s8-mesurer" data-composition-src="compositions/s8-mesurer.html" data-start="58.5" data-duration="6" data-track-index="7" data-width="1080" data-height="1920"></div>
+      <div id="s9-outro" data-composition-id="s9-outro" data-composition-src="compositions/s9-outro.html" data-start="64.5" data-duration="6" data-track-index="8" data-width="1080" data-height="1920"></div>
+
+      <audio id="bgm" src="assets/audio/bgm.m4a" data-start="0" data-duration="70.5" data-track-index="10" data-volume="0.55"></audio>
+      <audio id="sfx-wh-0" src="assets/sfx/whoosh-short.mp3" data-start="5.9" data-duration="0.57" data-track-index="11" data-volume="0.5"></audio>
+      <audio id="sfx-wh-1" src="assets/sfx/whoosh-short.mp3" data-start="13.9" data-duration="0.57" data-track-index="11" data-volume="0.5"></audio>
+      <audio id="sfx-wh-2" src="assets/sfx/whoosh-short.mp3" data-start="21.9" data-duration="0.57" data-track-index="11" data-volume="0.5"></audio>
+      <audio id="sfx-wh-3" src="assets/sfx/whoosh-short.mp3" data-start="29.9" data-duration="0.57" data-track-index="11" data-volume="0.5"></audio>
+      <audio id="sfx-wh-4" src="assets/sfx/whoosh-short.mp3" data-start="38.9" data-duration="0.57" data-track-index="11" data-volume="0.5"></audio>
+      <audio id="sfx-wh-5" src="assets/sfx/whoosh-short.mp3" data-start="46.4" data-duration="0.57" data-track-index="11" data-volume="0.5"></audio>
+      <audio id="sfx-wh-6" src="assets/sfx/whoosh-short.mp3" data-start="58.4" data-duration="0.57" data-track-index="11" data-volume="0.5"></audio>
+      <audio id="sfx-wh-7" src="assets/sfx/whoosh-short.mp3" data-start="64.4" data-duration="0.57" data-track-index="11" data-volume="0.5"></audio>
+      <audio id="sfx-pop-0" src="assets/sfx/pop.mp3" data-start="0.9" data-duration="0.72" data-track-index="12" data-volume="0.5"></audio>
+      <audio id="sfx-pop-1" src="assets/sfx/pop.mp3" data-start="10.9" data-duration="0.72" data-track-index="12" data-volume="0.5"></audio>
+      <audio id="sfx-pop-2" src="assets/sfx/pop.mp3" data-start="16.9" data-duration="0.72" data-track-index="12" data-volume="0.5"></audio>
+      <audio id="sfx-pop-3" src="assets/sfx/pop.mp3" data-start="19.4" data-duration="0.72" data-track-index="12" data-volume="0.5"></audio>
+      <audio id="sfx-pop-4" src="assets/sfx/pop.mp3" data-start="34.6" data-duration="0.72" data-track-index="12" data-volume="0.5"></audio>
+      <audio id="sfx-pop-5" src="assets/sfx/pop.mp3" data-start="50.2" data-duration="0.72" data-track-index="12" data-volume="0.5"></audio>
+      <audio id="sfx-chime" src="assets/sfx/chime.mp3" data-start="41.5" data-duration="2.5" data-track-index="13" data-volume="0.6"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
