@@ -235,7 +235,7 @@
 
         // the scam message, struck on "scam" (40.3)
         const bb = life(t, 33.9, 42.2, 0.5); bubble.visible = bb > 0.01;
-        if (bubble.visible) { bubble.position.set(0, 21.5, 12); bubble.scale.setScalar(Math.max(bb, 0.001)); const x = ss(40.85, 41.25, t); xA.scale.x = xB.scale.x = Math.max(0.001, x); xA.visible = xB.visible = x > 0.01; showSprite(scam, t >= 41.0 ? pop(41.0, t, 0.4) : 0); }
+        if (bubble.visible) { bubble.position.set(0, 21.5, 12); bubble.scale.setScalar(Math.max(bb, 0.001)); const x = ss(41.2, 41.6, t); xA.scale.x = xB.scale.x = Math.max(0.001, x); xA.visible = xB.visible = x > 0.01; showSprite(scam, t >= 41.35 ? pop(41.35, t, 0.4) : 0); }
 
         renderer.render(scene, camera);
       }
