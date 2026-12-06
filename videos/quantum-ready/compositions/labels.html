@@ -13,7 +13,7 @@
     #root .gold { color: #f2b705; }
     #root .src { display: block; font-family: "Inter", sans-serif; font-weight: 700; font-size: 28px; line-height: 1.3; margin-top: 14px; color: #c9c2b4; }
   </style>
-  <div id="root" data-composition-id="labels" data-width="1080" data-height="1920" data-duration="45.0">
+  <div id="root" data-composition-id="labels" data-width="1080" data-height="1920" data-duration="49.0">
     <div id="lb-hook" class="clip term dark" data-start="0" data-duration="3.3"><div class="term-in">IS CRYPTO<br /><span class="gold">QUANTUM-READY?</span></div></div>
     <div id="lb-nothreat" class="clip term" data-start="3.32" data-duration="5.0"><div class="term-in">NO IMMEDIATE THREAT</div></div>
     <div id="lb-prepare" class="clip term teal" data-start="12.38" data-duration="2.3"><div class="term-in">PREPARE EARLY</div></div>
@@ -22,11 +22,12 @@
     <div id="lb-industry" class="clip term" data-start="25.14" data-duration="4.1"><div class="term-in">FOR THE WHOLE INDUSTRY</div></div>
     <div id="lb-collab" class="clip term teal" data-start="31.7" data-duration="2.0"><div class="term-in">COLLABORATION &gt; COMPETITION</div></div>
     <div id="lb-never" class="clip term red" data-start="36.4" data-duration="5.6"><div class="term-in">NEVER SHARE YOUR RECOVERY PHRASE</div></div>
-    <div id="lb-final" class="clip term dark" data-start="42.0" data-duration="3.0"><div class="term-in">PREPARE EARLY.<br /><span class="gold">BUILD TOGETHER.</span><span class="src">Source: Binance announcement, Dec 5, 2026</span></div></div>
+    <div id="lb-final" class="clip term dark" data-start="42.0" data-duration="2.8"><div class="term-in">PREPARE EARLY.<br /><span class="gold">BUILD TOGETHER.</span></div></div>
+    <div id="lb-race" class="clip term dark" data-start="44.8" data-duration="4.2"><div class="term-in">NOT A RACE TO BE FIRST.<br /><span class="gold">A RACE TO DEFEND.</span><span class="src">Source: Binance announcement, Dec 5, 2026</span></div></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    [["#lb-hook", 0], ["#lb-nothreat", 3.32], ["#lb-prepare", 12.38], ["#lb-fresh", 16.12], ["#lb-fund", 19.44], ["#lb-industry", 25.14], ["#lb-collab", 31.7], ["#lb-never", 36.4], ["#lb-final", 42.0]].forEach(([id, t]) => {
+    [["#lb-hook", 0], ["#lb-nothreat", 3.32], ["#lb-prepare", 12.38], ["#lb-fresh", 16.12], ["#lb-fund", 19.44], ["#lb-industry", 25.14], ["#lb-collab", 31.7], ["#lb-never", 36.4], ["#lb-final", 42.0], ["#lb-race", 44.8]].forEach(([id, t]) => {
       if (t === 0) return; // frame 0 is the thumbnail: the hook is already on screen
       tl.fromTo(`${id} .term-in`, { scale: 0.6, y: -30 }, { scale: 1, y: 0, duration: 0.4, ease: "back.out(1.8)" }, t);
     });

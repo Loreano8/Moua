@@ -3,12 +3,12 @@
     #root { position: absolute; inset: 0; background: #d9e4ea; }
     #qr-canvas { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; }
   </style>
-  <div id="root" data-composition-id="world" data-width="1080" data-height="1920" data-duration="45.0">
+  <div id="root" data-composition-id="world" data-width="1080" data-height="1920" data-duration="49.0">
     <canvas id="qr-canvas" width="1080" height="1920"></canvas>
   </div>
   <script>
     (function () {
-      const TOTAL = 45.0;
+      const TOTAL = 49.0;
       const T = THREE;
       const FONT = '"Archivo Black", "Inter", sans-serif';
       // Canvas text needs the fonts first, so the whole set is built once they are loaded.
@@ -160,7 +160,7 @@
         [24.0, V(0, 28, 74), V(0, 11, -14)], [29.0, V(0, 27, 70), V(0, 11, -15)],
         [30.0, V(0, 22, 72), V(0, 13, -16)], [33.4, V(0, 21, 68), V(0, 13, -16)],
         [34.2, V(0, 21, 86), V(0, 20, 12)], [41.6, V(0, 21, 80), V(0, 20, 12)],
-        [42.4, V(0, 26, 78), V(0, 12, -14)], [45.0, V(0, 28, 86), V(0, 12, -14)],
+        [42.4, V(0, 26, 78), V(0, 12, -14)], [49.0, V(0, 30, 92), V(0, 12, -14)],
       ];
       function placeCamera(t) {
         let i = 0; while (i < CAM.length - 2 && t > CAM[i + 1][0]) i++;
