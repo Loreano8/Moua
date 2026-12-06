@@ -1,28 +1,43 @@
-# X post — quote the Binance announcement and attach `renders/quantum-ready.mp4`
+# X post — quote the Binance announcement and attach `renders/quantum-ready-voix-homme.mp4`
 
 Quote: https://x.com/binance/status/2129125792139366437
-(For the thread, the last reply can quote Yi He: https://x.com/heyibinance/status/2128422629631832271)
+(Thread: the 4th post can quote Yi He: https://x.com/heyibinance/status/2128422629631832271)
+
+Written from the creator's own answers (Dec 6, 2026). French back-translation under each post.
 
 ## Option A — single post (≤ 280 characters)
 
-Quantum computers can't break Bitcoin today. But migrating keys takes years, so the right time to prepare is before it's urgent.
+A lot of investors already fear quantum. The answer isn't to wait for the first damage: it's to prepare now and show the ecosystem can defend itself.
 
-What stands out to me: $10M+ for open-source research the whole industry can use. On security, collaboration beats competition. 🔐
+This isn't a race to be first anymore. It's a race to defend. 🔐
 
-## Option B — short thread (4 posts)
+> FR : Beaucoup d'investisseurs ont déjà peur du quantique. La réponse, ce n'est pas d'attendre les premiers dégâts : c'est de se préparer maintenant et de montrer que l'écosystème sait se défendre. Ce n'est plus une course à qui sera le premier. C'est une course pour se défendre.
 
-1/ Quantum computers can't break Bitcoin or Ethereum signatures today, and nobody needs to move their coins.
-But swapping keys and signature schemes across a whole ecosystem takes years. Preparing early is the only calm way to do it. 🧵
+## Option B — thread (5 posts)
 
-2/ Binance's plan is concrete: cold wallets moving to fresh addresses whose public keys have never been on-chain, help for projects that need to upgrade, and a $10M+ Post-Quantum Support Program.
+1/ Many investors already feel the quantum fear. That's exactly why preparation has to start now: the ecosystem needs to show it can defend itself, not wait for the first damage before acting. 🧵
 
-3/ The part I like most: it isn't only for Binance. Grants go to open-source devs and researchers (Bitcoin Core, Ethereum…), picked by an independent committee, publicly disclosed, audited yearly, and with no strings on their technical choices.
+> FR : Beaucoup d'investisseurs ressentent déjà la peur du quantique. C'est justement pour ça que la préparation doit commencer maintenant : l'écosystème doit montrer qu'il sait se défendre, pas attendre les premiers dégâts pour agir.
 
-4/ Security isn't a competitive edge, it's shared infrastructure. Collaboration before competition. 🤝
-And a reminder: no one will ever need your recovery phrase. A "quantum upgrade" DM asking for it is a scam.
+2/ Seeing Binance move its cold wallets to fresh addresses reassures me. Big on-chain transfers aren't a red flag here: they're proof that something is being put in place to secure funds before the threat is real.
+
+> FR : Voir Binance déplacer ses cold wallets vers de nouvelles adresses me rassure. Les gros transferts on-chain ne sont pas un signal d'alarme ici : c'est la preuve que quelque chose se met en place pour sécuriser les fonds avant que la menace soit réelle.
+
+3/ Helping other projects matters just as much. Crypto isn't built by one platform: when other exchanges got hacked, the whole ecosystem felt it. When everyone is reassured, everyone grows, and trust grows with it. $10M+ with independent review is a solid start.
+
+> FR : Aider les autres projets compte tout autant. La crypto ne se construit pas avec une seule plateforme : quand d'autres plateformes ont été piratées, tout l'écosystème l'a ressenti. Quand tout le monde est rassuré, tout le monde grandit, et la confiance avec. 10 M$+ avec un comité indépendant, c'est un bon début.
+
+4/ Will competitors really collaborate? It won't be easy: everyone wants to be first to find the answers. But the ecosystem wins more when everyone works together. This isn't a race to be first anymore. It's a race to defend. 🤝
+
+> FR : Les concurrents vont-ils vraiment collaborer ? Ce ne sera pas simple : chacun veut être le premier à trouver les réponses. Mais l'écosystème gagne plus quand tout le monde travaille ensemble. Ce n'est plus une course à qui sera le premier. C'est une course pour se défendre.
+
+5/ With markets falling, fear is everywhere, and scammers feed on it. No one will ever need your recovery phrase, "quantum upgrade" or not.
+Far from being only a threat, I believe quantum can end up making this ecosystem stronger and faster at defending itself.
+
+> FR : Avec les marchés qui chutent, la peur est partout, et les arnaqueurs s'en nourrissent. Personne n'aura jamais besoin de votre phrase de récupération, « mise à jour quantique » ou pas. Loin d'être seulement une menace, je crois que le quantique peut finir par rendre cet écosystème plus fort et plus rapide à se défendre.
 
 ## Notes before posting
 
-- Add one sentence of your own (your take, your experience): the organisers asked for personal perspectives, not a copy of the announcement.
-- Every fact above comes from Binance's Dec 5, 2026 announcement and Yi He's Dec 3 post. Keep the "no immediate threat" framing: the brief asks not to create unnecessary concern.
+- Facts come from Binance's Dec 5, 2026 announcement and Yi He's Dec 3 post; opinions are the creator's own answers.
+- Post 5 says "with markets falling": keep it only if that is still true on the day you post.
 - If your account is part of a creator program, follow X's and the program's disclosure rules.
