@@ -3,7 +3,10 @@
     @font-face { font-family: "Permanent Marker"; src: url("assets/fonts/permanent-marker-latin-400-normal.woff2") format("woff2"); }
     #root { position: absolute; inset: 0; font-family: "Permanent Marker"; }
     #root .lb { position: absolute; left: 120px; right: 192px; top: 340px; text-align: center; }
+    /* the staircase winds behind the lettering: a thick paper-coloured outline keeps the words clear of it */
     #root .in { display: inline-block; color: #1d2430; }
+    #root .big, #root .sub, #root .small { -webkit-text-stroke: 26px #e6efe9; paint-order: stroke fill; }
+    #root .tool .big { -webkit-text-stroke: 0; }
     #root .big { display: block; font-size: 108px; line-height: 1; }
     #root .sub { display: block; font-size: 44px; line-height: 1.15; margin-top: 10px; }
     #root .trap .big { color: #b8231a; }

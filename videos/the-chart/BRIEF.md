@@ -8,13 +8,13 @@ length: 48s
 
 ## Intent
 
-Wordless ink-line story: a walker's first year in crypto, told on a candlestick chart he walks across, one candle per step.
+Wordless ink-line story: a walker's first year in crypto, climbed on a spiral staircase of green and red candles towards a "YEAR 2" flag, one candle per step.
 Each trap is met with one golden tool: FOMO → DYOR, LEVERAGE → RISK LIMIT, PHISHING → 2FA, FEAR → DCA. He ends by handing his magnifier to a newcomer.
 
-- Technique studied (not copied): one unbroken climb where every obstacle earns a tool. Our set, character path, jokes and drawings are our own.
+- Technique studied (not copied): one unbroken climb where every obstacle earns a tool. The candle staircase, jokes and drawings are our own. Leverage costs him height: he falls from step 33 to step 18.
 - No promise of gains: he does not end up rich, he ends up helping. "Not financial advice" on the last card.
 - "Binance Academy" appears as text on a signpost; no logo.
-- Look: engineering graph paper, pencil-hatched candles, volume bars along the bottom. Gold is reserved for tools.
+- Look: engineering graph paper, pencil-hatched candles. Gold is reserved for tools.
 
 ## Sound
 
