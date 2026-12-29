@@ -184,7 +184,7 @@
         if (t > 4.3 && t < 5.3) { p.mood = "o"; p.eye = 1.25; p.lx = 0.8; p.ly = -0.9; p.shut = false; }
         if (run) { p.mood = "grin"; p.ly = -0.7; hand("B", 128, -170, 0.8); hand("A", 112, -120, 0.7); }
         if (t >= 7.1 && t < 9.0) { p.soot = t > 7.25; p.mood = t < 8 ? "o" : "sad"; p.lean = -0.12 * bump(7.1, 8.0, t); p.lx = 0.3; if (t > 8.1 && t < 8.8) p.shut = Math.sin(t * 14) > 0; }
-        const mg = ss(8.9, 9.3, t) * (1 - ss(11.0, 11.4, t)); if (mg > 0) { hand("B", 78, -206, mg); p.lx = 0.8; p.ly = -0.5; p.mood = t > 9.9 ? "smile" : "flat"; p.holdGlass = mg; }
+        const mg = ss(8.35, 8.8, t) * (1 - ss(11.0, 11.4, t)); if (mg > 0) { hand("B", 78, -206, mg); p.lx = 0.8; p.ly = -0.5; p.mood = t > 9.9 ? "smile" : "flat"; p.holdGlass = t >= 8.9 ? mg : 0; }
         // LEVERAGE
         if (t > 11.6 && t < CUT) { p.mood = "grin"; p.ly = -0.3; }
         if (t >= CUT - 0.45 && t < CHUTE + 0.15) { p.mood = "fear"; p.eye = 1.3; p.shut = false; p.ly = 0.8; }
@@ -225,7 +225,7 @@
         const p = { x: f.hx, y: f.gy - 122 + (mv ? Math.cos(f.f * 6.283) * 4 : Math.sin(t * 2.9) * 2), L: f.L, R: f.R, k, col: BLUE, seed: 400, lean: mv ? 0.07 : -0.02, shut: blinkAt(t, 9), lx: mv ? 0.5 : lerp(0.9, -0.9, near), ly: mv ? 0 : lerp(-0.7, 0, near), mood: t < 41.4 ? "o" : "smile" };
         const sw = mv ? -Math.cos((s % 2) * Math.PI) * 36 : 0; p.A = [p.x + 10 + sw, p.y - 0]; p.B = [p.x + 14 - sw, p.y - 2];
         if (t > 41.6) { const r = ss(41.6, 42.3, t); p.A = [lerp(p.A[0], p.x - 104, r * (mv ? 0.6 : 1)), lerp(p.A[1], p.y - 60, r)]; }
-        const got = t >= 42.3; if (got) { const u = ss(42.3, 42.9, t); p.B = [lerp(p.B[0], p.x + 66, u), lerp(p.B[1], p.y - 150, u)]; }
+        if (t > 41.6) { const u = ss(41.6, 42.1, t); p.B = [lerp(p.B[0], p.x + 66, u), lerp(p.B[1], p.y - 150, u)]; }
         person(p); return p;
       }
 
@@ -305,9 +305,9 @@
 
         const q0 = drawNew(t), p = drawHero(t);
         // one magnifier changes hands: his palm (41.0), across the gap (42.0-42.5), then hers for good
-        if (t > 41.0) { const u = ss(42.0, 42.5, t), a = [p.B[0] + 6, p.B[1] - 58], b = [q0.B[0], q0.B[1] - 50]; glass(lerp(a[0], b[0], u), lerp(a[1], b[1], u) - Math.sin(u * Math.PI) * 60, 0.1, lerp(1, 0.86, u)); }
+        if (t > 41.0) { const u = ss(42.0, 42.5, t), a = [p.B[0] + 6, p.B[1] - 58], b = [q0.B[0], q0.B[1] - 50]; glass(lerp(a[0], b[0], u), lerp(a[1], b[1], u) - Math.sin(u * Math.PI) * 125, 0.1, lerp(1, 0.86, u)); }
         // the magnifier drops in for him
-        if (t > 8.3 && t < 8.95) glass(p.x + 90, p.y - 260 - 600 * (1 - ss(8.3, 8.9, t)), 0.5 * (1 - ss(8.3, 8.9, t)) + 0.1, 1.05);
+        if (t > 8.3 && t < 8.9) { const f = (t - 8.3) / 0.6; glass(p.x + 74, p.y - 268 - 760 * (1 - f * f), 0.5 * (1 - f) + 0.1, 1.05); }
         if (t > 7.3 && t < 9.0) for (let i = 0; i < 3; i++) { const q = ((t - 7.3 + i * 0.37) % 1.1) / 1.1; circ(p.x + r1(i + 3) * 46, p.y - 260 - q * 90, 9 + q * 16, 4, "#7a838a", 880 + i, { once: true, a: (1 - q) * 0.8 }); }
       }
 
