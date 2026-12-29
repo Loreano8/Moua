@@ -70,22 +70,18 @@
       const walking = (t) => { for (let i = 0; i < S.length - 1; i++) if (t < S[i + 1][0]) return S[i + 1][1] !== S[i][1]; return false; };
 
       // ---------- the staircase: a helix of candles. Greens step up, reds step down, the trend climbs ----------
-      const TURN = 26, DA = (Math.PI * 2) / TURN, R0 = 470, PHI = -0.42, W = 104, LAST = 118, GOAL = 63, SIGN = 39;
+      const TURN = 26, DA = (Math.PI * 2) / TURN, R0 = 470, PHI = -0.42, W = 104, LAST = 118, GOAL = 62, SIGN = 39;
       const REDS = [5, 9, 15, 19, 23, 27, 31, 37, 41, 46, 50, 55];
       const isGap = (i) => i >= 25 && i <= 33;
-      const TOP = [0]; for (let i = 1; i <= LAST; i++) TOP.push(isGap(i) || i === 34 ? TOP[24] + (i - 24) * 68 : TOP[i - 1] + (REDS.includes(i) || (i > 60 && i % 5 === 0) ? -32 - h(i) * 12 : 70 + h(i * 3) * 22));
+      const TOP = [0]; for (let i = 1; i <= LAST; i++) TOP.push(isGap(i) || i === 34 ? TOP[24] + (i - 24) * 78 : TOP[i - 1] + (REDS.includes(i) || (i > 60 && i % 5 === 0) ? -32 - h(i) * 12 : 80 + h(i * 3) * 20));
       const crash = (i, t) => (isGap(i) ? 2600 * Math.pow(cl((t - 26.0 - (i - 25) * 0.09) / 1.7), 2) : 0);
       const dcaIn = (i) => 28.75 + (i - 25) * 0.45;
       const topAt = (x) => { let y = 0, w = 0; for (let i = -4; i <= 4; i++) { const j = cl(Math.round(x) + i, 0, LAST), k = Math.exp(-Math.pow((j - x) / 1.7, 2)); y += TOP[j] * k; w += k; } return y / w; };
       // state of the current frame: how far he has climbed and the height the camera is level with
       let sNow = 3, camH = 0;
       // Seen from slightly above; far steps and high steps shrink, so the helix winds up towards a vanishing point.
-      const KY = 2600;
-      function proj(phi, rad, H) {
-        const dz = R0 - rad * Math.cos(phi), k = 1 / (1 + Math.max(-60, dz) / 1700), Y = H - camH, k2 = 1 / (1 + Math.max(0, Y) / KY);
-        return [rad * Math.sin(phi) * k * k2, -(Y * k2 + dz * 0.34 * k2) * k, k * k2, dz];
-      }
-      const ang = (i) => PHI + (i - sNow) * DA;
+      const SX = -190, ang = (i) => i - sNow;
+      const proj = (u, rad, H) => [u * W + SX, -(H - camH), 1, 0];
       const topOf = (i) => { const j = cl(i, 0, LAST), a = Math.floor(j), b = Math.min(LAST, a + 1); return lerp(TOP[a], TOP[b], j - a); };
       const spot = (i) => proj(ang(i), R0, topOf(i));
       const X = (i) => spot(i)[0], ground = (i) => spot(i)[1];
@@ -98,30 +94,32 @@
       }
       function step(i, t, gold, pop) {
         const drop = gold ? 0 : crash(i, t); if (drop > 2500) return;
-        const phi = ang(i), H = TOP[i] - drop - (gold ? 70 * (1 - pop) : 0), up = i === 0 || TOP[i] > TOP[i - 1], base = gold ? "#a87600" : isGap(i) && t > 26 + (i - 25) * 0.09 ? RED : up ? GREEN : RED;
-        const len = gold ? 40 : 120 + h(i * 9) * 130, a = 0.5 * DA * (gold ? 0.96 : 0.9), ro = R0 + 62, ri = R0 - 62;
-        const c = proj(phi, R0, H); if (c[1] > 1300 || c[2] < 0.12) return;
-        const far = cl((1 - c[2]) * 1.15, 0, 0.8), col = mix(base, far), w = Math.max(1.6, 6 * c[2] * c[2]), P = (f, q, y) => proj(phi + f * a, q, H - y);
-        const front = Math.cos(phi) > 0, side = phi > 0 && Math.sin(phi) > 0 || Math.sin(phi) > 0 ? -1 : 1, q = front ? ro : ri;
-        const lite = gold ? mix("#f0b71c", far) : mix(up && base === GREEN ? "#cfe8d8" : "#f5cfca", far * 0.8), mid = gold ? mix("#d99a08", far) : mix(base === GREEN ? "#a9d3ba" : "#eaa79f", far * 0.8), dark = gold ? mix("#b57f00", far) : mix(base === GREEN ? "#7fb898" : "#d97f75", far * 0.8);
-        if (!gold) { const u = proj(phi, q, H - len), v = proj(phi, q, H - len - 46 - h(i * 4) * 60); pen([u, v], w, col, i * 3 + 900, { once: true }); }
-        face([P(side, ri, 0), P(side, ro, 0), P(side, ro, len), P(side, ri, len)], dark, col, i * 5 + 1, w);
-        face([P(-1, q, 0), P(1, q, 0), P(1, q, len), P(-1, q, len)], mid, col, i * 5 + 2, w, !gold && far < 0.42 ? 13 : 0);
-        face([P(-1, ro, 0), P(1, ro, 0), P(1, ri, 0), P(-1, ri, 0)], lite, col, i * 5 + 3, w);
-        if (gold) { const m = proj(phi, ro, H - len / 2); word("+", m[0], m[1] + 2, 36 * c[2], INK); }
+        const [x, y0] = spot(i), y = y0 + drop + (gold ? 70 * (1 - pop) : 0); if (y > 1500 || y < -1900) return;
+        const up = i === 0 || TOP[i] > TOP[i - 1], col = gold ? "#a87600" : isGap(i) && t > 26 + (i - 25) * 0.09 ? RED : up ? GREEN : RED, len = gold ? 40 : 215 + h(i * 9) * 170, w = 46;
+        if (!gold) pen([[x, y + len], [x, y + len + 34 + h(i * 4) * 80]], 6, col, i * 3 + 900);
+        g.fillStyle = gold ? "#e0a100" : "#f1f7f3"; g.fillRect(x - w, y, w * 2, len);
+        if (!gold) hatch(x - w, y, w * 2, len, col, i * 40, 12);
+        pen([[x - w, y], [x + w, y], [x + w, y + len], [x - w, y + len]], 6, col, i + 300, { close: true });
+        if (gold) word("+", x, y + 21, 36, INK);
+      }
+      // the whole climb at a glance, far behind him: a dot marks how far he has come
+      function overview(t) {
+        g.setTransform(1, 0, 0, 1, 0, 0); const px = (i) => 60 + i * 13, py = (i) => 1330 - TOP[Math.round(i)] * (1080 / TOP[GOAL]);
+        for (let i = 0; i <= GOAL; i++) { const c = TOP[i] >= (TOP[i - 1] || 0) ? "#b4d8c3" : "#ecbdb7"; g.fillStyle = c; g.fillRect(px(i) - 5, py(i), 10, 30 + h(i * 9) * 26); g.fillRect(px(i) - 1, py(i) - 8, 2, 78); }
+        { const q = flying(t) ? 24 : sNow; circ(px(q), 1330 - topOf(q) * (1080 / TOP[GOAL]) - 16, 11, 5, INK, 748, { fill: SKIN, once: true }); }
+        at(px(GOAL), py(GOAL), 0, 0.42, () => { pen([[0, 4], [0, -330]], 12, INK, 740); pen([[4, -330], [120, -318], [230, -326], [222, -214], [116, -206], [4, -216]], 8, "#9a6d00", 741, { close: true, fill: GOLD }); word("YEAR 2", 116, -266, 56, INK); });
       }
       function flag(t) { const [x, y, k] = spot(GOAL), q = Math.max(0.3, k), wv = Math.sin(t * 3) * 8; at(x, y, 0, q, () => { pen([[0, 4], [0, -330]], 12, INK, 740); pen([[4, -330], [120, -318 + wv], [230, -326 - wv], [222, -214 - wv], [116, -206 + wv], [4, -216]], 8, "#9a6d00", 741, { close: true, fill: GOLD }); word("YEAR 2", 116, -266, 56, INK); }); }
       function sign(t) {
-        const a = ss(30.5, 31.5, t) * cl((ang(SIGN) + 1.5) / 0.5); if (a <= 0) return;
-        const [x, y, k] = proj(ang(SIGN), R0 - 70, TOP[SIGN]); g.save();
+        const a = ss(30.5, 31.5, t) * 1; if (a <= 0) return;
+        const [x, y, k] = spot(SIGN); g.save();
         at(x, y, 0, k, () => { pen([[0, 6], [0, -392]], 13, INK, 742, { a }); pen([[-150, -512], [140, -524], [186, -458], [142, -392], [-150, -402]], 8, INK, 743, { close: true, fill: a > 0.99 ? SKIN : `rgba(251,253,251,${a})`, a }); if (a > 0.5) { word("LEARN FIRST", 4, -483, 38, INK); word("Binance Academy", 2, -433, 30, "#7a5600"); } }); g.restore();
       }
-      // pass 0: everything behind the bear; pass 1: the steps between the bear and the lens
-      function stairs(t, back) {
-        const L = []; for (let i = Math.max(0, Math.floor(sNow) - 30); i <= Math.min(LAST, Math.floor(sNow) + 66); i++) L.push([proj(ang(i), R0, 0)[3], i]);
-        // furthest first; on the same side of the drum, higher steps cover lower ones
-        L.sort((a, b) => b[0] - a[0] || a[1] - b[1]);
-        for (const [dz, i] of L) { if ((dz > R0 || i > (t > 26 && t < 33 ? 33 : sNow + 9)) !== back) continue; if (i === SIGN) sign(t); const k = isGap(i) ? back_(dcaIn(i) - 0.35, 0.4, t) : 0; step(i, t); if (k > 0.01) step(i, t, true, k); if (i === GOAL) flag(t); }
+      function stairs(t, far) {
+        for (let i = Math.max(0, Math.floor(sNow) - 9); i <= Math.min(LAST, Math.floor(sNow) + 14); i++) {
+          if ((t > 26 && t < 33 && i > 33) !== far) continue;  // the far side of the gap stays behind the bear
+          if (i === SIGN) sign(t); step(i, t); const k = isGap(i) ? back_(dcaIn(i) - 0.35, 0.4, t) : 0; if (k > 0.01) step(i, t, true, k); if (i === GOAL) flag(t);
+        }
       }
       const back_ = back;
       function paper(cam) {
@@ -271,10 +269,10 @@
         const kick = (a, n) => (t >= a && t < a + 0.26 ? (Math.floor((t - a) * 30) % 2 ? 1 : -1) * n * (1 - (t - a) / 0.26) : 0);
         const cam = { z, x: glide(CX, t) + kick(7.1, 16) + kick(17.0, 8) + kick(21.35, 9), y: (t > 26 && t < 28 ? Math.sin(t * 70) * 6 * bump(26, 28, t) : 0) + kick(7.1, 14) + kick(26.3, 14) + kick(17.0, 12) };
         const HX = X(s);                                      // where he stands; props that fly by are placed from here
-        paper(cam);
+        paper(cam); overview(t);
         g.setTransform(z, 0, 0, z, 540 - cam.x * z, PIV - cam.y * z);
-        stairs(t, true);
 
+        stairs(t, true);
         // the bear: a mass of red scribble that rises behind the crash and thins out as he keeps stepping
         const bu = ss(26.3, 27.3, t) * (1 - ss(30.2, 33.0, t));
         if (bu > 0.01) at(205, -60 + (1 - ss(26.3, 27.3, t)) * 900, Math.sin(t * 1.8) * 0.02, 1, () => {
@@ -317,7 +315,7 @@
         if (t > 13.7 && t < CUT + 0.8) for (let i = 0; i < 7; i++) { const a = t - 13.7 - i * 0.13; if (a > 0) { const q = (a % 0.9) / 0.9; circ(HX - 60 - q * 60 + r1(i) * 18, -120 + q * 210, 14 + q * 26, 4, "#7a838a", 860 + i, { fill: "#cfd7d5", once: true, a: 1 - q }); } }
 
         // calm stretch: the old traps pass by, he does not turn his head
-        if (t > 35.2 && t < 38.0) rocket(HX - 620 + (t - 35.2) * 620, -520 - (t - 35.2) * 40, -0.1, 0.8, 757, "100x!", t);
+        if (t > 35.2 && t < 38.0) rocket(HX - 620 + (t - 35.2) * 620, -690 - (t - 35.2) * 40, -0.1, 0.8, 757, "100x!", t);
         if (t > 37.0 && t < 40) { const dn = ss(37, 37.9, t) - ss(38.9, 39.7, t), hx = HX + 330, hy = -430 - (1 - dn) * 800; pen([[hx, hy - 1300], [hx, hy + 40]].concat(ell(hx - 30, hy + 40, 30, 36, 0, Math.PI * 0.95, 9)), 9, INK, 870, { once: true }); }
         // the newcomer stares at yet another rocket
         if (t > 38.6 && t < 41.8) rocket(HX + 120 + (t - 38.6) * 190, -560 - (t - 38.6) * 40, -0.14, 0.8, 758, "200x!", t);
