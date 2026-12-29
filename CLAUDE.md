@@ -92,6 +92,16 @@ curl -sS "https://api.openverse.org/v1/audio/?q=uplifting&category=music&license
 - Claude cannot hear. Choose by title, tags and duration, then measure loudness and peak (`npx hyperframes audio <file> --json`) so that the peak lands on the action. Tell the user the sound was measured, not heard, and let them judge it.
 - Keep the voice clearly above the music and bring the music up when the voice stops. Final mix about -15 LUFS, true peak at or below -1 dB.
 
+## Creative choices and character shorts
+
+- For any open creative choice (concept, hook, look, title), use the `antialgorithm` skill in `.claude/skills/`: name the default first, then take the look from the subject itself.
+- For drawn or 3D characters (method taken from fahniazz/shorts-studio-skills, MIT, adapted to HyperFrames):
+  - nobody is ever frozen: breathe, sway, blink; the planted foot never slides (derive the stride from the ground, see `videos/the-chart/compositions/world.html`);
+  - eyes move first, then the body; expressions are pushed further than feels natural, or they vanish on a phone;
+  - an impact gets one strike frame and a camera kick of about 7 frames, and its sound peaks on that same frame;
+  - props enter or drop in, they never pop up mid-shot; faces and text stay clear of each other;
+  - lock the picture timing before making the sound; let the music stop on the hardest moment and resolve on the last frame.
+
 ## Linting — ALWAYS RUN AFTER CHANGES
 
 After creating or editing any `.html` composition, **always** run the full check before considering the task complete:

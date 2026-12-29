@@ -1,0 +1,36 @@
+<template>
+  <style>
+    @font-face { font-family: "Permanent Marker"; src: url("assets/fonts/permanent-marker-latin-400-normal.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; font-family: "Permanent Marker"; }
+    #root .lb { position: absolute; left: 120px; right: 192px; top: 340px; text-align: center; }
+    #root .in { display: inline-block; color: #1d2430; }
+    #root .big { display: block; font-size: 108px; line-height: 1; }
+    #root .sub { display: block; font-size: 44px; line-height: 1.15; margin-top: 10px; }
+    #root .trap .big { color: #b8231a; }
+    #root .tool .big { background: #e0a100; padding: 4px 34px 10px; }
+    #root .hook .big { font-size: 92px; line-height: 1.12; }
+    #root .end .big { font-size: 96px; line-height: 1.08; }
+    #root .small { display: block; font-size: 32px; margin-top: 16px; color: #3d4654; }
+  </style>
+  <div id="root" data-composition-id="labels" data-width="1080" data-height="1920" data-duration="48">
+    <div id="lb-hook" class="clip lb hook" data-start="0" data-duration="3.7"><div class="in"><span class="big">Your first year in crypto</span></div></div>
+    <div id="lb-fomo" class="clip lb trap" data-start="5.0" data-duration="3.2"><div class="in"><span class="big">FOMO</span><span class="sub">fear of missing out</span></div></div>
+    <div id="lb-dyor" class="clip lb tool" data-start="8.6" data-duration="2.9"><div class="in"><span class="big">DYOR</span><span class="sub">do your own research</span></div></div>
+    <div id="lb-lev" class="clip lb trap" data-start="12.0" data-duration="2.5"><div class="in"><span class="big">LEVERAGE</span><span class="sub">trading borrowed money</span></div></div>
+    <div id="lb-risk" class="clip lb tool" data-start="15.9" data-duration="2.7"><div class="in"><span class="big">RISK LIMIT</span><span class="sub">set your max loss first</span></div></div>
+    <div id="lb-scam" class="clip lb trap" data-start="19.0" data-duration="2.7"><div class="in"><span class="big">PHISHING</span></div></div>
+    <div id="lb-2fa" class="clip lb tool" data-start="22.0" data-duration="2.9"><div class="in"><span class="big">2FA</span><span class="sub">a second lock</span></div></div>
+    <div id="lb-fear" class="clip lb trap" data-start="26.4" data-duration="2.1"><div class="in"><span class="big">FEAR</span></div></div>
+    <div id="lb-dca" class="clip lb tool" data-start="29.0" data-duration="4.2"><div class="in"><span class="big">DCA</span><span class="sub">same amount, every month</span></div></div>
+    <div id="lb-same" class="clip lb end" data-start="34.2" data-duration="3.6"><div class="in"><span class="big">Same chart.<br />New you.</span></div></div>
+    <div id="lb-luck" class="clip lb end" data-start="41.72" data-duration="2.75"><div class="in"><span class="big">You don't need luck.</span></div></div>
+    <div id="lb-habits" class="clip lb end" data-start="44.53" data-duration="3.47"><div class="in tool"><span class="big">You need habits.</span><span class="small">Not financial advice</span></div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    [["#lb-fomo", 5.0], ["#lb-dyor", 8.6], ["#lb-lev", 12.0], ["#lb-risk", 15.9], ["#lb-scam", 19.0], ["#lb-2fa", 22.0], ["#lb-fear", 26.4], ["#lb-dca", 29.0], ["#lb-same", 34.2], ["#lb-luck", 41.72], ["#lb-habits", 44.53]].forEach(([id, t], i) => {
+      tl.fromTo(`${id} .in`, { scale: 1.35, rotation: i % 2 ? 3 : -4 }, { scale: 1, rotation: i % 2 ? -1.2 : 1.4, duration: 0.2, ease: "power3.in" }, t);
+    });
+    window.__timelines["labels"] = tl;
+  </script>
+</template>
