@@ -76,6 +76,22 @@ https://hyperframes.heygen.com/llms.txt
 - `meta.json` — project metadata (id, name)
 - `transcript.json` — whisper word-level transcript (if generated)
 
+## Sound design — every video
+
+Plan the sound with the storyboard, not after the render: a music bed plus a real sound on each visible action (one per key moment, not on every cut).
+
+**Source: [Openverse](https://openverse.org)** — free, openly licensed sounds and full music tracks. Search from the shell, no key needed:
+
+```bash
+curl -sS "https://api.openverse.org/v1/audio/?q=whoosh&license=cc0&page_size=5"                              # sound effects
+curl -sS "https://api.openverse.org/v1/audio/?q=uplifting&category=music&license_type=commercial&page_size=5" # music
+```
+
+- Prefer `license=cc0`. Otherwise use `license_type=commercial`, check that the track may also be modified, and give the user the credit line (title, creator, licence, link) to put in the post.
+- Anonymous searches are rate limited, and cloud sessions often hit the limit. On "Request was throttled", stop: do not retry in a loop. Use the sounds bundled with the `media-use` skill, the HeyGen catalog if signed in, or ask the user to pick a track on openverse.org and send the link. Registering for an API key needs the user's email address, so ask first.
+- Claude cannot hear. Choose by title, tags and duration, then measure loudness and peak (`npx hyperframes audio <file> --json`) so that the peak lands on the action. Tell the user the sound was measured, not heard, and let them judge it.
+- Keep the voice clearly above the music and bring the music up when the voice stops. Final mix about -15 LUFS, true peak at or below -1 dB.
+
 ## Linting — ALWAYS RUN AFTER CHANGES
 
 After creating or editing any `.html` composition, **always** run the full check before considering the task complete:
