@@ -8,7 +8,7 @@ length: 48s
 
 ## Intent
 
-Wordless ink-line story: a walker's first year in crypto, climbed on a steep staircase of green and red candles seen from the side towards a "YEAR 2" flag, one candle per step.
+Wordless ink-line story: a walker's first year in crypto, climbed on a steep staircase of green and red candles seen from the side towards a "WAGMI" flag, one candle per step. When he and the newcomer reach it together, it flips to "WE MADE IT".
 Each trap is met with one golden tool: FOMO → DYOR, LEVERAGE → RISK LIMIT, PHISHING → 2FA, FEAR → DCA. He ends by handing his magnifier to a newcomer.
 
 - Technique studied (not copied): one unbroken climb where every obstacle earns a tool. The candle staircase, jokes and drawings are our own. Leverage costs him height: he falls from step 33 to step 18.
