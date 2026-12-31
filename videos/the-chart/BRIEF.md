@@ -18,6 +18,7 @@ Each trap is met with one golden tool: FOMO → DYOR, LEVERAGE → RISK LIMIT, P
 
 ## Sound
 
+- Music: "Los vecinos" by Orquesta Arrecife, CC BY 3.0, https://www.jamendo.com/track/1571769 (via Openverse). Cut from 23.9 s, sped from 130 to 128 BPM so steps land on beats, muted on the boom, liquidation, clang and crash (`scripts/fit-music.py`). It replaces the generated marimba score.
 - `scripts/make-audio.py`: original marimba groove (from videos/creator-network) at 128 BPM, so steps land on beats; footsteps from a recorded key press.
 - `assets/sfx/rocket.mp3`: "Rocket Launch" by Jarusca, CC0, Freesound via Openverse. `rocket-long.mp3` / `jetpack.mp3`: "Rocket launch" by Bryce835, CC0, same source.
 - Other effects: sounds bundled with the media-use skill (Pixabay Content License).

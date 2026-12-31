@@ -78,7 +78,6 @@ end = tone(.19)  # last chord on the last step
 for n in (50, 62, 65, 69, 74):
     put(mix, 47.8125, np.sin(2 * np.pi * midi(n) * end) * np.exp(-end * 5) * np.minimum(1, (.1875 - end).clip(0) / .03), .13)
 mix = np.tanh(mix * 1.25)
-sf.write(OUT / "score.wav", (mix / np.abs(mix).max() * .7).astype(np.float32), SR, subtype="PCM_16")
 
 raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(ROOT / "assets/sfx/key-press.mp3"), "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout
 press = np.frombuffer(raw, np.float32)
